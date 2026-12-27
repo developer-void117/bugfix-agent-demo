@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false}'>
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="description" content="An AI agent that fixes bugs in Python code and proves each fix with tests.">
+  
+  <title>No bulk discount when buying exactly 10 items - Bugfix Agent</title>
+  <link rel="icon" href="../../static/icon.svg?v=977e90fd6f">
+  <link rel="stylesheet" href="../../static/style.css?v=47b201c1f2">
+  
+  <script src="../../static/app.js?v=62c14e843b" defer></script>
+  
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <a class="brand" href="../../"><img src="../../static/icon.svg?v=977e90fd6f" alt="" width="24" height="24">bugfix-agent</a>
+      <nav class="places" aria-label="Pages">
+        <a href="../../">Overview</a>
+        
+        
+      </nav>
+      <nav class="history" aria-label="Past runs">
+        
+        <section>
+          <h2>27 Dec 2026</h2>
+          <ul>
+            
+            
+            <li>
+              <a class="bug-link" href="../../runs/20261227-234722-611698">
+                <span class="item-bug">Customers who buy exactly 10 of an item don&#39;t get the bulk discount.</span>
+                <span class="meta">Fixed at 23:47 · shopcart</span>
+              </a>
+              <span class="attempts" aria-label="Attempts, oldest first">
+                
+                
+                <a href="../../runs/20261227-234722-611698" title="Fixed, 27 Dec 2026, 23:47, gemini-3.5-flash-lite"><span class="mark fixed" aria-hidden="true"></span><span class="hidden">Fixed, 27 Dec 2026, 23:47, gemini-3.5-flash-lite</span></a>
+                
+                
+              </span>
+            </li>
+            
+            
+            <li>
+              <a class="bug-link" href="../../runs/20261227-234414-496908">
+                <span class="item-bug">Tax on small amounts is sometimes one cent too low.</span>
+                <span class="meta">Fixed at 23:44 · tax-rounding</span>
+              </a>
+              <span class="attempts" aria-label="Attempts, oldest first">
+                
+                
+                <a href="../../runs/20261227-234242-195259" title="Fixed, 27 Dec 2026, 23:42, gemini-3.5-flash-lite"><span class="mark fixed" aria-hidden="true"></span><span class="hidden">Fixed, 27 Dec 2026, 23:42, gemini-3.5-flash-lite</span></a>
+                
+                
+                <a href="../../runs/20261227-234414-496908" title="Fixed, 27 Dec 2026, 23:44, gemini-3.5-flash-lite"><span class="mark fixed" aria-hidden="true"></span><span class="hidden">Fixed, 27 Dec 2026, 23:44, gemini-3.5-flash-lite</span></a>
+                
+                <span class="meta">2 attempts</span>
+              </span>
+            </li>
+            
+            
+            <li class="open">
+              <a class="bug-link" href="../../runs/20261227-232918-250760" aria-current="page">
+                <span class="item-bug">No bulk discount when buying exactly 10 items</span>
+                <span class="meta">Fixed at 23:29 · shopcart-demo#1</span>
+              </a>
+              <span class="attempts" aria-label="Attempts, oldest first">
+                
+                
+                <a href="../../runs/20261227-232918-250760" title="Fixed, 27 Dec 2026, 23:29, gemini-3.5-flash-lite" aria-current="page"><span class="mark fixed" aria-hidden="true"></span><span class="hidden">Fixed, 27 Dec 2026, 23:29, gemini-3.5-flash-lite</span></a>
+                
+                
+              </span>
+            </li>
+            
+          </ul>
+        </section>
+        
+      </nav>
+    </aside>
+    <main>
+<div id="run">
+  
+  <p class="state fixed" role="status"><span class="mark fixed" aria-hidden="true"></span>Fixed</p>
+  <h1>No bulk discount when buying exactly 10 items</h1>
+  <p class="meta">developer-void117/shopcart-demo#1 · gemini-3.5-flash-lite · 27 Dec 2026, 23:29</p>
+  
+  
+
+  
+
+  
+
+  
+  <ol class="proof" aria-label="Test results over the run">
+    
+    
+    <li>
+      
+      <span class="cells" aria-hidden="true"><i class="good"></i><i class="good"></i><i class="good"></i><i class="good"></i></span>
+      
+      <strong class="good">All 4 passing</strong>
+      <span class="meta">Start</span>
+    </li>
+    
+    
+    <li>
+      
+      <span class="cells" aria-hidden="true"><i class="bad"></i><i class="good"></i><i class="good"></i><i class="good"></i><i class="good"></i></span>
+      
+      <strong class="bad">1 of 5 failing</strong>
+      <span class="meta">Agent</span>
+    </li>
+    
+    
+    <li>
+      
+      <span class="cells" aria-hidden="true"><i class="good"></i><i class="good"></i><i class="good"></i><i class="good"></i><i class="good"></i></span>
+      
+      <strong class="good">All 5 passing</strong>
+      <span class="meta">Agent</span>
+    </li>
+    
+    
+    <li>
+      
+      <span class="cells" aria-hidden="true"><i class="good"></i><i class="good"></i><i class="good"></i><i class="good"></i><i class="good"></i></span>
+      
+      <strong class="good">All 5 passing</strong>
+      <span class="meta">Final check</span>
+    </li>
+    
+  </ol>
+  
+
+  <p class="reason">I have successfully fixed the bug where buying exactly 10 items did not apply the bulk discount. The comparison in <code>shopcart/pricing.py</code> has been updated from <code>quantity &gt; BULK_QUANTITY</code> to <code>quantity &gt;= BULK_QUANTITY</code>, correctly granting the 10% discount when purchasing 10 or more items. All tests now pass successfully.</p>
+  
+
+  
+
+  
+  <h2>The change</h2>
+  
+  <section class="file">
+    <header class="mono"><span>shopcart/pricing.py</span><span class="count"><span class="good">+1</span> <span class="bad">&minus;1</span></span></header>
+    <div class="scroll" tabindex="0" role="region" aria-label="Change to shopcart/pricing.py">
+      <table class="diff">
+        
+        <tr class="same">
+          <td class="no">7</td>
+          <td class="no">7</td>
+          <td class="sign"></td>
+          <td class="code">def line_total(unit_price: int, quantity: int) -&gt; int:</td>
+        </tr>
+        
+        <tr class="same">
+          <td class="no">8</td>
+          <td class="no">8</td>
+          <td class="sign"></td>
+          <td class="code">    &#34;&#34;&#34;Price of one cart line. Buying BULK_QUANTITY or more gets the bulk discount.&#34;&#34;&#34;</td>
+        </tr>
+        
+        <tr class="same">
+          <td class="no">9</td>
+          <td class="no">9</td>
+          <td class="sign"></td>
+          <td class="code">    total = unit_price * quantity</td>
+        </tr>
+        
+        <tr class="del">
+          <td class="no">10</td>
+          <td class="no"></td>
+          <td class="sign">-</td>
+          <td class="code">    if quantity &gt; BULK_QUANTITY:</td>
+        </tr>
+        
+        <tr class="add">
+          <td class="no"></td>
+          <td class="no">10</td>
+          <td class="sign">+</td>
+          <td class="code">    if quantity &gt;= BULK_QUANTITY:</td>
+        </tr>
+        
+        <tr class="same">
+          <td class="no">11</td>
+          <td class="no">11</td>
+          <td class="sign"></td>
+          <td class="code">        total -= total * BULK_DISCOUNT_PERCENT // 100</td>
+        </tr>
+        
+        <tr class="same">
+          <td class="no">12</td>
+          <td class="no">12</td>
+          <td class="sign"></td>
+          <td class="code">    return total</td>
+        </tr>
+        
+      </table>
+    </div>
+  </section>
+  
+  <section class="file">
+    <header class="mono"><span>tests/test_bulk_discount.py</span><span class="count"><span class="good">+7</span> <span class="bad">&minus;0</span></span></header>
+    <div class="scroll" tabindex="0" role="region" aria-label="Change to tests/test_bulk_discount.py">
+      <table class="diff">
+        
+        <tr class="add">
+          <td class="no"></td>
+          <td class="no">1</td>
+          <td class="sign">+</td>
+          <td class="code">from shopcart import Cart</td>
+        </tr>
+        
+        <tr class="add">
+          <td class="no"></td>
+          <td class="no">2</td>
+          <td class="sign">+</td>
+          <td class="code"></td>
+        </tr>
+        
+        <tr class="add">
+          <td class="no"></td>
+          <td class="no">3</td>
+          <td class="sign">+</td>
+          <td class="code"></td>
+        </tr>
+        
+        <tr class="add">
+          <td class="no"></td>
+          <td class="no">4</td>
+          <td class="sign">+</td>
+          <td class="code">def test_buying_exactly_ten_items_gets_bulk_discount():</td>
+        </tr>
+        
+        <tr class="add">
+          <td class="no"></td>
+          <td class="no">5</td>
+          <td class="sign">+</td>
+          <td class="code">    cart = Cart()</td>
+        </tr>
+        
+        <tr class="add">
+          <td class="no"></td>
+          <td class="no">6</td>
+          <td class="sign">+</td>
+          <td class="code">    cart.add(&#34;pen&#34;, 200, quantity=10)</td>
+        </tr>
+        
+        <tr class="add">
+          <td class="no"></td>
+          <td class="no">7</td>
+          <td class="sign">+</td>
+          <td class="code">    assert cart.total() == 1800</td>
+        </tr>
+        
+      </table>
+    </div>
+  </section>
+  
+  
+  
+
+  
+
+  
+
+  
+  <h2>How it got there</h2>
+  <ol class="steps">
+    
+    <li class="good">
+      <details id="step-1">
+        <summary>
+          <span>Ran the tests first: <b>passed</b></span>
+          <span class="meta"></span>
+        </summary>
+        <pre tabindex="0">....                                                                     [100%]
+4 passed in 0.05s
+</pre>
+      </details>
+    </li>
+    
+    <li class="">
+      <details id="step-2">
+        <summary>
+          <span>Listed the files</span>
+          <span class="meta">4.9s</span>
+        </summary>
+        <pre tabindex="0">.gitignore
+README.md
+pyproject.toml
+requirements-dev.txt
+shopcart/__init__.py
+shopcart/cart.py
+shopcart/pricing.py
+tests/test_cart.py</pre>
+      </details>
+    </li>
+    
+    <li class="">
+      <details id="step-3">
+        <summary>
+          <span>Read <code>shopcart/cart.py</code></span>
+          <span class="meta">4.0s</span>
+        </summary>
+        <pre tabindex="0">from shopcart.pricing import line_total
+
+
+class Cart:
+    def __init__(self) -&gt; None:
+        self._lines: dict[str, tuple[int, int]] = {}
+
+    def add(self, name: str, unit_price: int, quantity: int = 1) -&gt; None:
+        if quantity &lt; 1:
+            raise ValueError(&#34;quantity must be at least 1&#34;)
+        _, current = self._lines.get(name, (unit_price, 0))
+        self._lines[name] = (unit_price, current + quantity)
+
+    def total(self) -&gt; int:
+        return sum(line_total(price, quantity) for price, quantity in self._lines.values())
+</pre>
+      </details>
+    </li>
+    
+    <li class="">
+      <details id="step-4">
+        <summary>
+          <span>Read <code>shopcart/pricing.py</code></span>
+          <span class="meta">3.6s</span>
+        </summary>
+        <pre tabindex="0">&#34;&#34;&#34;Price rules. All money is in whole cents, so there are no float errors.&#34;&#34;&#34;
+
+BULK_QUANTITY = 10
+BULK_DISCOUNT_PERCENT = 10
+
+
+def line_total(unit_price: int, quantity: int) -&gt; int:
+    &#34;&#34;&#34;Price of one cart line. Buying BULK_QUANTITY or more gets the bulk discount.&#34;&#34;&#34;
+    total = unit_price * quantity
+    if quantity &gt; BULK_QUANTITY:
+        total -= total * BULK_DISCOUNT_PERCENT // 100
+    return total
+</pre>
+      </details>
+    </li>
+    
+    <li class="">
+      <details id="step-5">
+        <summary>
+          <span>Read <code>tests/test_cart.py</code></span>
+          <span class="meta">3.5s</span>
+        </summary>
+        <pre tabindex="0">import pytest
+
+from shopcart import Cart
+
+
+def test_empty_cart_is_free():
+    assert Cart().total() == 0
+
+
+def test_small_order_has_no_discount():
+    cart = Cart()
+    cart.add(&#34;pen&#34;, 200, quantity=9)
+    assert cart.total() == 1800
+
+
+def test_large_order_gets_the_bulk_discount():
+    cart = Cart()
+    cart.add(&#34;pen&#34;, 200, quantity=20)
+    assert cart.total() == 3600
+
+
+def test_quantity_must_be_positive():
+    with pytest.raises(ValueError):
+        Cart().add(&#34;pen&#34;, 200, quantity=0)
+</pre>
+      </details>
+    </li>
+    
+    <li class="">
+      <details id="step-6">
+        <summary>
+          <span>Changed <code>tests/test_bulk_discount.py</code></span>
+          <span class="meta">3.2s</span>
+        </summary>
+        <pre tabindex="0">from shopcart import Cart
+
+
+def test_buying_exactly_ten_items_gets_bulk_discount():
+    cart = Cart()
+    cart.add(&#34;pen&#34;, 200, quantity=10)
+    assert cart.total() == 1800
+</pre>
+      </details>
+    </li>
+    
+    <li class="bad">
+      <details id="step-7">
+        <summary>
+          <span>Ran the tests: <b>failed</b></span>
+          <span class="meta">3.7s</span>
+        </summary>
+        <pre tabindex="0">FAILED (exit code 1)
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_buying_exactly_ten_items_gets_bulk_discount _______________
+
+    def test_buying_exactly_ten_items_gets_bulk_discount():
+        cart = Cart()
+        cart.add(&#34;pen&#34;, 200, quantity=10)
+&gt;       assert cart.total() == 1800
+E       assert 2000 == 1800
+E        +  where 2000 = total()
+E        +    where total = &lt;shopcart.cart.Cart object at 0x7db8e01abcb0&gt;.total
+
+tests/test_bulk_discount.py:7: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bulk_discount.py::test_buying_exactly_ten_items_gets_bulk_discount
+1 failed, 4 passed in 0.09s
+</pre>
+      </details>
+    </li>
+    
+    <li class="">
+      <details id="step-8">
+        <summary>
+          <span>Changed <code>shopcart/pricing.py</code></span>
+          <span class="meta">3.8s</span>
+        </summary>
+        <pre tabindex="0">&#34;&#34;&#34;Price rules. All money is in whole cents, so there are no float errors.&#34;&#34;&#34;
+
+BULK_QUANTITY = 10
+BULK_DISCOUNT_PERCENT = 10
+
+
+def line_total(unit_price: int, quantity: int) -&gt; int:
+    &#34;&#34;&#34;Price of one cart line. Buying BULK_QUANTITY or more gets the bulk discount.&#34;&#34;&#34;
+    total = unit_price * quantity
+    if quantity &gt;= BULK_QUANTITY:
+        total -= total * BULK_DISCOUNT_PERCENT // 100
+    return total
+</pre>
+      </details>
+    </li>
+    
+    <li class="good">
+      <details id="step-9">
+        <summary>
+          <span>Ran the tests: <b>passed</b></span>
+          <span class="meta">3.6s</span>
+        </summary>
+        <pre tabindex="0">PASSED
+.....                                                                    [100%]
+5 passed in 0.06s
+</pre>
+      </details>
+    </li>
+    
+    <li class="good">
+      <details id="step-10">
+        <summary>
+          <span>Program checked the tests: <b>passed</b></span>
+          <span class="meta">3.8s</span>
+        </summary>
+        <pre tabindex="0">.....                                                                    [100%]
+5 passed in 0.06s
+</pre>
+      </details>
+    </li>
+    
+  </ol>
+  
+  <p class="hint">42 seconds, 9 Gemini calls, 10,933 tokens. Free on Google's free tier, or about $0.0042 on the paid plan.</p>
+</div></main>
+  </div>
+</body>
+</html>

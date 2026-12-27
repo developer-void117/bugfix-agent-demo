@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false}'>
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="description" content="An AI agent that fixes bugs in Python code and proves each fix with tests.">
+  
+  <title>Bugfix Agent</title>
+  <link rel="icon" href="./static/icon.svg?v=977e90fd6f">
+  <link rel="stylesheet" href="./static/style.css?v=47b201c1f2">
+  
+  <script src="./static/app.js?v=62c14e843b" defer></script>
+  <script src="./static/field.js?v=98a935ed56" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <a class="brand" href="./"><img src="./static/icon.svg?v=977e90fd6f" alt="" width="24" height="24">bugfix-agent</a>
+      <nav class="places" aria-label="Pages">
+        <a href="./" aria-current="page">Overview</a>
+        
+        
+      </nav>
+      <nav class="history" aria-label="Past runs">
+        
+        <section>
+          <h2>27 Dec 2026</h2>
+          <ul>
+            
+            
+            <li>
+              <a class="bug-link" href="./runs/20261227-234722-611698">
+                <span class="item-bug">Customers who buy exactly 10 of an item don&#39;t get the bulk discount.</span>
+                <span class="meta">Fixed at 23:47 · shopcart</span>
+              </a>
+              <span class="attempts" aria-label="Attempts, oldest first">
+                
+                
+                <a href="./runs/20261227-234722-611698" title="Fixed, 27 Dec 2026, 23:47, gemini-3.5-flash-lite"><span class="mark fixed" aria-hidden="true"></span><span class="hidden">Fixed, 27 Dec 2026, 23:47, gemini-3.5-flash-lite</span></a>
+                
+                
+              </span>
+            </li>
+            
+            
+            <li>
+              <a class="bug-link" href="./runs/20261227-234414-496908">
+                <span class="item-bug">Tax on small amounts is sometimes one cent too low.</span>
+                <span class="meta">Fixed at 23:44 · tax-rounding</span>
+              </a>
+              <span class="attempts" aria-label="Attempts, oldest first">
+                
+                
+                <a href="./runs/20261227-234242-195259" title="Fixed, 27 Dec 2026, 23:42, gemini-3.5-flash-lite"><span class="mark fixed" aria-hidden="true"></span><span class="hidden">Fixed, 27 Dec 2026, 23:42, gemini-3.5-flash-lite</span></a>
+                
+                
+                <a href="./runs/20261227-234414-496908" title="Fixed, 27 Dec 2026, 23:44, gemini-3.5-flash-lite"><span class="mark fixed" aria-hidden="true"></span><span class="hidden">Fixed, 27 Dec 2026, 23:44, gemini-3.5-flash-lite</span></a>
+                
+                <span class="meta">2 attempts</span>
+              </span>
+            </li>
+            
+            
+            <li>
+              <a class="bug-link" href="./runs/20261227-232918-250760">
+                <span class="item-bug">No bulk discount when buying exactly 10 items</span>
+                <span class="meta">Fixed at 23:29 · shopcart-demo#1</span>
+              </a>
+              <span class="attempts" aria-label="Attempts, oldest first">
+                
+                
+                <a href="./runs/20261227-232918-250760" title="Fixed, 27 Dec 2026, 23:29, gemini-3.5-flash-lite"><span class="mark fixed" aria-hidden="true"></span><span class="hidden">Fixed, 27 Dec 2026, 23:29, gemini-3.5-flash-lite</span></a>
+                
+                
+              </span>
+            </li>
+            
+          </ul>
+        </section>
+        
+      </nav>
+    </aside>
+    <main>
+<div class="field"><canvas id="field" aria-hidden="true"></canvas></div>
+<h1>An AI agent that has to prove its fixes.</h1>
+<p class="lead">It reads a bug report, finds the cause in the code, writes a fix and runs the tests in a locked-down container. The tests decide whether a bug is fixed, not the model.</p>
+<p class="outcome"><a class="button" href="./runs/20261227-232918-250760">Step through a real fix</a></p>
+
+<h2>How a fix is proven</h2>
+<ol class="rules">
+  <li><b>The bug is shown first.</b> For a GitHub issue, the agent writes a test, and it only counts if that test fails on the original code.</li>
+  <li><b>The code is never trusted.</b> Tests run in Docker with no network, no secrets, a read-only disk and limits on memory and time.</li>
+  <li><b>The agent can't cheat.</b> Existing tests and test settings are read-only.</li>
+  <li><b>A person decides.</b> A pull request opens only after someone approves that exact change.</li>
+</ol>
+<p class="hint">These are saved runs of the real agent, which itself runs on its owner's PC. Built with Python, FastAPI, HTMX, Docker and the Gemini API, without an agent framework.</p>
+</main>
+  </div>
+</body>
+</html>
